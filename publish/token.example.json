@@ -1,0 +1,5 @@
+{
+  "refresh_token": "YOUR_REFRESH_TOKEN",
+  "token_type": "Bearer",
+  "scope": "https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube"
+}

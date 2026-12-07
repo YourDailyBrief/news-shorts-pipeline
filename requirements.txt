@@ -1,0 +1,8 @@
+edge-tts
+numpy
+scipy
+Pillow
+# Optional, only needed for the lipsync anchor:
+# onnxruntime
+# opencv-python
+# librosa

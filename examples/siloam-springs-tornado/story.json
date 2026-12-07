@@ -1,0 +1,161 @@
+{
+  "slug": "siloam_springs_tornado",
+  "brand": "YourDailyBrief",
+  "date": "DEC 7, 2026",
+  "duration": 61.0,
+  "voice": "en-US-AvaNeural",
+  "tts_rate": "+22%",
+  "cat": "U.S.",
+  "acc": [
+    214,
+    88,
+    28
+  ],
+  "glow": [
+    80,
+    28,
+    8
+  ],
+  "src": "Sources: CNN, The Washington Post",
+  "disp": {},
+  "segs": [
+    "A powerful EF-3 tornado tore through Siloam Springs, Arkansas, just after midnight, injuring dozens. Officials say no one was killed.",
+    "The storm crossed from Oklahoma into the northwest Arkansas city between twelve twenty-five and twelve thirty-two in the morning, according to the National Weather Service. It was on the ground for more than five miles.",
+    "Thirty-six people were treated at a nearby hospital, Interim Fire Chief Jordan Jackson said. Most of the injuries were serious, but not critical.",
+    "More than two hundred homes, businesses, and other buildings were damaged, and many were destroyed, including thirty-five multifamily residences. At least four schools and a temple were also hit.",
+    "Arkansas Governor Sarah Huckabee Sanders declared a state of emergency, and schools in Siloam Springs are canceled through Wednesday. The tornado was one of several that swept across the South over the weekend.",
+    "With cleanup underway, can this city of twenty-five thousand rebound quickly? Tell me in the comments, and hit follow for more news."
+  ],
+  "alert": "U.S.",
+  "title": [
+    [
+      "SILOAM",
+      null,
+      200
+    ],
+    [
+      "SPRINGS",
+      null,
+      200
+    ],
+    [
+      "TORNADO",
+      "acc",
+      200
+    ]
+  ],
+  "stat": {
+    "h": "THE PATH",
+    "sub": "West Siloam Springs, Oklahoma, into Arkansas",
+    "word": "EF-3",
+    "chip": "JUST AFTER MIDNIGHT",
+    "chipw": "morning",
+    "card": {
+      "lab": "WEATHER SERVICE SURVEY",
+      "num": 5,
+      "tot": 5,
+      "txt": "On the ground more than 5 miles"
+    }
+  },
+  "cards": {
+    "h": "THE INJURIES",
+    "items": [
+      [
+        "treated",
+        "Thirty-six people were treated",
+        "At a nearby hospital",
+        "warn"
+      ],
+      [
+        "Jackson",
+        "Interim Fire Chief Jordan Jackson",
+        "He briefed the city on Sunday",
+        "stamp"
+      ],
+      [
+        "Most",
+        "Most injuries were serious, not critical",
+        "Officials reported no fatalities",
+        "check"
+      ]
+    ]
+  },
+  "bars": {
+    "h": "THE DAMAGE",
+    "sub": "Homes, businesses, and public buildings",
+    "list": [
+      [
+        [
+          3,
+          "two"
+        ],
+        "More than 200 buildings were damaged",
+        "warn"
+      ],
+      [
+        [
+          3,
+          "thirty-five"
+        ],
+        "35 multifamily residences were destroyed",
+        "stamp"
+      ],
+      [
+        [
+          3,
+          "least"
+        ],
+        "At least four schools and a temple were hit",
+        "check"
+      ]
+    ]
+  },
+  "why": {
+    "h": "THE RESPONSE",
+    "l1": "The governor declared a state of emergency",
+    "trig1": "Governor",
+    "b1": [
+      "SCHOOLS CANCELED",
+      "Classes called off through Wednesday"
+    ],
+    "trig2": "Wednesday",
+    "trig3": "weekend",
+    "b2": "SEVERAL STORMS HIT THE SOUTH"
+  },
+  "end": {
+    "chip": "YOUR TAKE",
+    "l": [
+      [
+        "AN EF-3 TORNADO HIT SILOAM SPRINGS.",
+        null,
+        140
+      ],
+      [
+        "CAN THE CITY REBOUND QUICKLY?",
+        null,
+        150
+      ]
+    ],
+    "sub": "Tell me in the comments",
+    "follow": "follow",
+    "fsub": "for more news"
+  },
+  "cover": {
+    "tag": "U.S.",
+    "lines": [
+      [
+        "SILOAM",
+        "white"
+      ],
+      [
+        "SPRINGS",
+        "white"
+      ],
+      [
+        "TORNADO",
+        "yellow"
+      ]
+    ],
+    "sub": "36 treated after an EF-3 hit just after midnight. No deaths reported."
+  }
+}
