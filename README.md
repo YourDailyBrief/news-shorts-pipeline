@@ -10,7 +10,6 @@ It turns a structured story file into a 1080×1920 video with:
 - Automatic ducking so the voice stays clear
 - Vertical covers and YouTube thumbnails
 - Optional YouTube upload (`publish/`)
-- Optional lip-synced AI presenter (`anchor/`)
 
 This is the production stack behind the **YourDailyBrief** channel. Most of the daily run is a Grok Bot agent writing a `story.json`, then this pipeline rendering and publishing the Short.
 
@@ -69,7 +68,6 @@ Every rendered Short gets the YourDailyBrief corner badge (navy circle with a ne
 - Script: `assets/add_watermark.sh INPUT.mp4 OUTPUT.mp4`
 - Placement: badge width 20% of the video width, 4% in from the right edge, 7% down from the top (below the Shorts/TikTok top UI), 65% opacity
 - On by default. Turn it off for one build with `WATERMARK=0 ./build.sh STORY_DIR`, or per story with `"watermark": false` in `story.json`. `WATERMARK=1` forces it on.
-- `anchor/make_anchor.sh` applies the same step to the anchor version.
 
 To watermark an already-rendered video without rebuilding it:
 
@@ -92,17 +90,13 @@ python3 publish/thumb.py VIDEO_ID path/to/thumb.png
 python3 publish/list_recent.py 10
 ```
 
-## Optional AI presenter
-
-See [`anchor/README.md`](anchor/README.md). Model weights and any talking-head loop are **not** included; you supply both.
-
 ## What this repo does not include
 
 Credentials, refresh tokens, Buffer or Google Drive IDs, rendered videos, voice audio, and third-party model weights were left out on purpose.
 
 ## Built with Grok / Grok Bot
 
-The renderer, caption packer, music bed, mix, cover typography, YouTube CLI, and lipsync compositor were written and iterated with Grok Bot agents — including the phrase lexicon the captioner uses to keep names and titles on one line.
+The renderer, caption packer, music bed, mix, cover typography, and YouTube CLI were written and iterated with Grok Bot agents — including the phrase lexicon the captioner uses to keep names and titles on one line.
 
 ## License
 
