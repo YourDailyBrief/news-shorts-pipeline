@@ -61,6 +61,22 @@ Copy `examples/siloam-springs-tornado/` and edit `story.json`. The important fie
 
 Optional `coverbg.py` in the same folder draws the background stills. If you skip it, put `covers/bg_<slug>.jpg` (1280×720) and `covers/bg_<slug>_v.jpg` (1080×1920) there yourself.
 
+## Corner-badge watermark
+
+Every rendered Short gets the YourDailyBrief corner badge (navy circle with a newspaper icon, plus the wordmark) in the top-right. It is added as a final `ffmpeg` overlay pass after the video is rendered, and the audio is stream-copied unchanged.
+
+- Badge: `assets/watermark-corner-badge.png` (transparent PNG)
+- Script: `assets/add_watermark.sh INPUT.mp4 OUTPUT.mp4`
+- Placement: badge width 20% of the video width, 4% in from the right edge, 7% down from the top (below the Shorts/TikTok top UI), 65% opacity
+- On by default. Turn it off for one build with `WATERMARK=0 ./build.sh STORY_DIR`, or per story with `"watermark": false` in `story.json`. `WATERMARK=1` forces it on.
+- `anchor/make_anchor.sh` applies the same step to the anchor version.
+
+To watermark an already-rendered video without rebuilding it:
+
+```bash
+assets/add_watermark.sh path/to/video.mp4 path/to/video_watermarked.mp4
+```
+
 ## Publishing to YouTube
 
 `publish/upload.py`, `thumb.py`, and `list_recent.py` talk to the YouTube Data API with a refresh token.

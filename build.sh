@@ -30,4 +30,12 @@ python3 "$ROOT/engine/mix.py"
 python3 "$ROOT/engine/render.py" "$SLUG" poster
 python3 "$ROOT/engine/render.py" "$SLUG" video
 python3 "$ROOT/engine/covers.py" "$SLUG"
-echo "$SLUG OK ${T}s -> $STORY_DIR/out/${SLUG}.mp4"
+# Corner-badge watermark (top-right), on by default.
+# Toggle: WATERMARK=0 ./build.sh STORY_DIR   or   "watermark": false in story.json
+WM="${WATERMARK:-$(python3 -c "import json,sys; v=json.load(open(sys.argv[1])).get('watermark', True); print(0 if v in (False, 0, 'false', 'off', 'no', '0') else 1)" "$STORY_DIR/story.json")}"
+if [[ "$WM" != "0" ]]; then
+  FINAL="$STORY_DIR/out/${SLUG}.mp4"
+  "$ROOT/assets/add_watermark.sh" "$FINAL" "$STORY_DIR/work/${SLUG}_wm.mp4"
+  mv "$STORY_DIR/work/${SLUG}_wm.mp4" "$FINAL"
+fi
+echo "$SLUG OK ${T}s -> $STORY_DIR/out/${SLUG}.mp4 (watermark: $([[ "$WM" != "0" ]] && echo on || echo off))"
