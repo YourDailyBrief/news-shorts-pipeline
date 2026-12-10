@@ -31,10 +31,6 @@ def next_anchor():
     b = rd.stdout.read(aw * ah * 3)
     if len(b) == aw * ah * 3: last[0] = Image.frombytes('RGB', (aw, ah), b)
     return last[0]
-def label(d, x, y, size=26):
-    f = R.inter(size, 800); t = 'AI PRESENTER'; tw = f.getlength(t)
-    d.rounded_rectangle([x, y, x + tw + 28, y + size + 18], radius=(size + 18) // 2, fill=(0, 0, 0, 170), outline=(255, 255, 255, 200), width=2)
-    d.text((x + 14, y + (size + 18) / 2), t, font=f, fill=(255, 255, 255, 255), anchor='lm')
 # precomputed overlays
 grad = Image.new('RGBA', (W, H)); gd = ImageDraw.Draw(grad)
 for y in range(H):
@@ -51,7 +47,6 @@ def full_frame(t, anc):
     if 0 <= 0 in FULL and t < SB[0][1]:
         f = R.inter(40, 900); tx = R.C['alert']; tw = f.getlength(tx)
         d.rounded_rectangle([R.XL, 1170, R.XL + tw + 48, 1236], radius=33, fill=ACC + (255,)); d.text((R.XL + 24, 1203), tx, font=f, fill=(10, 10, 14), anchor='lm')
-    label(d, W - 270, 140)
     R.draw_caption(im, t); return im.convert('RGB')
 def pip_frame(t, anc):
     fr = R.render(t).convert('RGBA')
@@ -61,7 +56,7 @@ def pip_frame(t, anc):
     tile = im.crop((x0, y0, x0 + PW, y0 + PH))
     sh = Image.new('RGBA', (W, H)); ImageDraw.Draw(sh).rounded_rectangle([PX - 6, PY - 6, PX + PW + 6, PY + PH + 6], radius=34, fill=ACC + (255,))
     fr.alpha_composite(sh.filter(ImageFilter.GaussianBlur(10))); fr.alpha_composite(sh)
-    fr.paste(tile, (PX, PY), pmask); d = ImageDraw.Draw(fr); label(d, PX + 12, PY + 12, 20)
+    fr.paste(tile, (PX, PY), pmask)
     return fr.convert('RGB')
 def mode(t):
     for i, (s0, s1) in enumerate(SB):
